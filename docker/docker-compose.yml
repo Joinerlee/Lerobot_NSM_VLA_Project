@@ -1,0 +1,92 @@
+version: '3.8'
+
+services:
+  lerobot-jetson:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.jetson
+    image: doraemong327/lerobot-jetson:latest
+    container_name: lerobot-jetson
+
+    # NVIDIA runtime for GPU access
+    runtime: nvidia
+
+    # Privileged mode for hardware access
+    privileged: true
+
+    # Environment variables
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_X11_NO_MITSHM=1
+
+    # Network configuration
+    network_mode: host
+    ipc: host
+
+    # Volume mounts
+    volumes:
+      # Project directories
+      - ../models:/app/models
+      - ../calibration:/app/calibration
+      - ../configs:/app/configs
+      - ../scripts:/app/scripts
+      # Data persistence
+      - ../data:/app/data
+      # X11 socket for display
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # Timezone
+      - /etc/localtime:/etc/localtime:ro
+
+    # USB device mappings
+    devices:
+      # Serial devices for robot arms (Dynamixel)
+      - /dev/ttyUSB0:/dev/ttyUSB0
+      - /dev/ttyACM0:/dev/ttyACM0
+      # Camera devices
+      - /dev/video0:/dev/video0
+      - /dev/video1:/dev/video1
+      - /dev/video2:/dev/video2
+      - /dev/video3:/dev/video3
+
+    # Restart policy
+    restart: unless-stopped
+
+    # Interactive mode
+    stdin_open: true
+    tty: true
+
+    # Resource limits (optional, adjust as needed)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    # Working directory
+    working_dir: /app
+
+    # Default command
+    command: /bin/bash
+
+  # Development service with source code mounted
+  lerobot-jetson-dev:
+    extends:
+      service: lerobot-jetson
+    container_name: lerobot-jetson-dev
+    volumes:
+      # Mount entire source for development
+      - ..:/app
+      # Project directories (override for persistence)
+      - ../models:/app/models
+      - ../calibration:/app/calibration
+      - ../configs:/app/configs
+      - ../scripts:/app/scripts
+      - ../data:/app/data
+      # X11 socket for display
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # Timezone
+      - /etc/localtime:/etc/localtime:ro
