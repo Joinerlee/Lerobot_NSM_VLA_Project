@@ -1,0 +1,74 @@
+# SOARM101 Robot Configuration
+# 5-DOF robotic arm with Dynamixel XL330 motors
+
+robot:
+  name: "SOARM101"
+  type: "manipulator"
+  dof: 5
+
+# Serial communication settings
+serial:
+  port: "/dev/ttyUSB0"
+  baudrate: 1000000
+  timeout: 1.0
+
+# Motor configuration (Dynamixel XL330)
+motors:
+  protocol_version: 2.0
+
+  joints:
+    - name: "base"
+      id: 1
+      type: "XL330-M288"
+      position_limit: [-180.0, 180.0]  # degrees
+      velocity_limit: 200.0  # rpm
+      torque_limit: 100.0  # percent
+
+    - name: "shoulder"
+      id: 2
+      type: "XL330-M288"
+      position_limit: [-90.0, 90.0]
+      velocity_limit: 200.0
+      torque_limit: 100.0
+
+    - name: "elbow"
+      id: 3
+      type: "XL330-M288"
+      position_limit: [-90.0, 90.0]
+      velocity_limit: 200.0
+      torque_limit: 100.0
+
+    - name: "wrist"
+      id: 4
+      type: "XL330-M288"
+      position_limit: [-90.0, 90.0]
+      velocity_limit: 200.0
+      torque_limit: 100.0
+
+    - name: "gripper"
+      id: 5
+      type: "XL330-M288"
+      position_limit: [0.0, 100.0]  # percent open
+      velocity_limit: 200.0
+      torque_limit: 80.0
+
+# Control parameters
+control:
+  frequency: 50  # Hz
+  position_p_gain: 800
+  position_i_gain: 0
+  position_d_gain: 0
+
+# Safety limits
+safety:
+  max_velocity: 180.0  # degrees/second
+  max_acceleration: 500.0  # degrees/second^2
+  collision_threshold: 80.0  # percent torque
+
+# Home position (degrees for joints, percent for gripper)
+home_position:
+  base: 0.0
+  shoulder: 0.0
+  elbow: 0.0
+  wrist: 0.0
+  gripper: 50.0

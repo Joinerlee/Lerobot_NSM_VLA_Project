@@ -1,0 +1,100 @@
+# Logitech C270 Dual Camera Configuration
+# Top-view and side-view cameras for robot observation
+
+cameras:
+  # Top-view camera (overhead)
+  top_view:
+    name: "top_camera"
+    index: 0
+    type: "Logitech C270"
+
+    resolution:
+      width: 640
+      height: 480
+      # Alternative: 1280x720 for higher resolution
+      # width: 1280
+      # height: 720
+
+    fps: 30
+
+    # Camera intrinsics (example values, calibrate for accuracy)
+    intrinsics:
+      fx: 607.0
+      fy: 607.0
+      cx: 320.0
+      cy: 240.0
+
+    # Distortion coefficients (example values)
+    distortion:
+      k1: 0.0
+      k2: 0.0
+      p1: 0.0
+      p2: 0.0
+      k3: 0.0
+
+    # Position relative to robot base (meters)
+    extrinsics:
+      position: [0.0, 0.0, 0.5]  # x, y, z
+      rotation: [0.0, 0.0, 0.0]  # roll, pitch, yaw (degrees)
+
+  # Side-view camera
+  side_view:
+    name: "side_camera"
+    index: 2
+    type: "Logitech C270"
+
+    resolution:
+      width: 640
+      height: 480
+      # Alternative: 1280x720 for higher resolution
+      # width: 1280
+      # height: 720
+
+    fps: 30
+
+    # Camera intrinsics (example values, calibrate for accuracy)
+    intrinsics:
+      fx: 607.0
+      fy: 607.0
+      cx: 320.0
+      cy: 240.0
+
+    # Distortion coefficients (example values)
+    distortion:
+      k1: 0.0
+      k2: 0.0
+      p1: 0.0
+      p2: 0.0
+      k3: 0.0
+
+    # Position relative to robot base (meters)
+    extrinsics:
+      position: [0.3, 0.0, 0.2]  # x, y, z
+      rotation: [0.0, -30.0, 0.0]  # roll, pitch, yaw (degrees)
+
+# General camera settings
+settings:
+  # Video capture backend
+  backend: "v4l2"  # Linux: v4l2, Windows: dshow
+
+  # Image format
+  format: "BGR"  # BGR for OpenCV compatibility
+
+  # Buffer settings
+  buffer_size: 1
+
+  # Auto settings
+  auto_exposure: true
+  auto_white_balance: true
+  auto_focus: false  # C270 has fixed focus
+
+  # Manual adjustments (if auto disabled)
+  brightness: 128
+  contrast: 128
+  saturation: 128
+  exposure: -4
+
+# Synchronization settings
+sync:
+  enabled: true
+  max_time_diff: 0.033  # seconds (1 frame at 30 fps)
