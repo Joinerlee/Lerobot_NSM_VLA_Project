@@ -1,0 +1,49 @@
+# Claude Code 작업 파일
+CLAUDE.md
+
+# 개인 학습/작업 노트
+study.md
+class.md
+tasks.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+
+# Docker
+.docker/
+
+# 모델 및 데이터 (용량 큼)
+models/
+data/
+calibration/
+*.pt
+*.pth
+*.onnx
+*.tar.gz
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 로그
+logs/
+*.log
+outputs/
+
+# 환경 변수
+.env
+.env.local
